@@ -1,5 +1,7 @@
 # CIN and LLPIN checker
 
+**Live page:** [https://cin-checker-six.vercel.app/](https://cin-checker-six.vercel.app/)
+
 Paste a list of CINs and LLPINs, one per line. The page shows which are valid, what each one means, and exactly what is wrong with the rest. Built as a take-home project for FileSure.
 
 ## Run it
@@ -23,10 +25,10 @@ npm run build    # production files go to dist/
 | `src/utils/readListFile.js` | Opens a CSV or text file |
 | `src/utils/shareLink.js` | Puts a list into a link, and reads it back |
 | `src/utils/insights.js` | Counts states and types for the insights strip |
-| `src/utils/theme.js` | Light and dark mode |
+| `src/utils/theme.js` | Switches between dark and light mode, and remembers the choice |
 | `src/utils/sampleBatch.js` | The ten sample lines |
 | `src/App.jsx` | Holds the text and the checked list |
-| `src/components/` | Input box, insights strip, summary filters, result rows, six-part breakdown, lookup buttons |
+| `src/components/` | Input box, interactive CIN guide, insights strip, summary filters, result rows, six-part breakdown, lookup buttons |
 | `src/index.css` | Colours for both themes, and fonts |
 
 ## Decisions
@@ -37,7 +39,8 @@ npm run build    # production files go to dist/
 - **Suggestions are never applied automatically.**
 - **Format only.** A well-formed number may not belong to a real company. Only the MCA register can confirm that.
 - **Everything runs in the browser.** A number leaves the page only when someone opens it on FileSure or shares a link.
-- **Dark mode is one set of colour values.** Components use names such as `card` and `line`, so none of them know which theme is on. The first visit is light, then the visitor's choice is saved.
+- **Dark mode is the default.** The page opens in a charcoal ink theme, and a button at the top switches to a light theme on warm paper. The choice is saved for the next visit.
+- **A theme is one set of colour values.** Components use names such as `card` and `line`, so none of them know which theme is on.
 - **It looks like a ledger, not a dashboard.** Hairline rules, square corners and a serif for headings suit people who read registers and filings all day. The input stays on the left while the results scroll.
 - **The insights strip skips invalid numbers and repeats**, because they would distort the shares.
 
