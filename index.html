@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIN checker: check and decode any CIN or LLPIN</title>
+    <meta name="description" content="Paste a list of CINs and LLPINs. See which are valid, what each one means, and exactly what is wrong with the rest." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Check any CIN or LLPIN" />
+    <meta property="og:description" content="Paste a list to see what each number means, and exactly what is wrong with the ones that fail." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Runs before the page is drawn, so a dark page never flashes white.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('cin-checker-theme');
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

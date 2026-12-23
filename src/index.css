@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+
+/* Every colour has a job, not a hue. Components use only these names, so dark
+   mode is a second set of values below and needs no changes in components. */
+@theme {
+  --font-serif: 'Newsreader Variable', Georgia, serif; /* headings only */
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
+
+  --color-page: #f7f6f2; /* page background */
+  --color-card: #fffefb; /* input box, buttons, opened parts */
+  --color-mist: #efede6; /* hovered and opened rows */
+  --color-line: #d8d5cd; /* borders */
+  --color-field: #8a867b; /* input border, stronger so it is easy to find */
+  --color-ink: #141413; /* main text */
+  --color-soft: #5b5850; /* secondary text */
+
+  --color-brand: #964aa8; /* main buttons */
+  --color-brand-dark: #7b3a8b; /* main buttons, hovered */
+  --color-link: #7b3a8b; /* links and focus outlines */
+
+  /* Status: text, background, border */
+  --color-good: #1b663f;
+  --color-good-tint: #e8f0e6;
+  --color-good-line: #b5cfb8;
+  --color-warn: #86480a;
+  --color-warn-tint: #f8ecd6;
+  --color-warn-line: #dfc18e;
+  --color-bad: #ab231c;
+  --color-bad-tint: #f9e6e1;
+  --color-bad-line: #e0aca4;
+
+  /* Insight bars. Tested to stay distinct for colour-blind readers. */
+  --color-chart-1: #964aa8;
+  --color-chart-2: #00a888;
+  --color-chart-3: #2370cd;
+  --color-chart-4: #d9659a;
+  --color-chart-rest: #a09c91;
+}
+
+:root[data-theme='dark'] {
+  --color-page: #141413;
+  --color-card: #1e1e1c;
+  --color-mist: #262623;
+  --color-line: #383733;
+  --color-field: #77746a;
+  --color-ink: #eeece5;
+  --color-soft: #aaa79d;
+
+  --color-link: #d9aee4;
+
+  --color-good: #7ed6a0;
+  --color-good-tint: #1a2a1f;
+  --color-good-line: #35543e;
+  --color-warn: #ecbd6c;
+  --color-warn-tint: #2e2514;
+  --color-warn-line: #5f4b22;
+  --color-bad: #ff9d92;
+  --color-bad-tint: #331a18;
+  --color-bad-line: #6e332e;
+
+  --color-chart-1: #a457b8;
+  --color-chart-2: #12b5a0;
+  --color-chart-3: #257de0;
+  --color-chart-4: #e24d8b;
+  --color-chart-rest: #7a776d;
+
+  color-scheme: dark; /* scrollbars and other browser parts */
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  button {
+    @apply cursor-pointer disabled:cursor-not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}
+
+/* Faint rules behind the pasted list, like ledger paper. They scroll with it. */
+@utility ruled-paper {
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(1.75rem - 1px),
+    var(--color-line) calc(1.75rem - 1px) 1.75rem
+  );
+  background-position-y: 0.5rem;
+  background-attachment: local;
+}
+
+/* Visitors who ask their device for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+  }
+}
